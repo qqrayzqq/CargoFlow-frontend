@@ -1,5 +1,5 @@
 import { ShipmentEvent, ShipmentStatus } from "@/types";
-import { ShipmentStatusBadge, STATUS_STYLES } from "./ShipmentStatusBadge";
+import { ShipmentStatusBadge } from "./ShipmentStatusBadge";
 import {
   Clock,
   Package,
@@ -55,20 +55,16 @@ export const ShipmentTimeline = ({ events }: { events: ShipmentEvent[] }) => {
         const isLatest = idx === 0;
         const isLast = idx === sorted.length - 1;
 
-        const style = STATUS_STYLES[event.status];
         return (
           <li key={event.id} className="relative flex gap-4">
             {/* Icon column + connector */}
             <div className="flex flex-col items-center">
               <div
+                data-status-icon={event.status}
                 className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
-                style={{
-                  background: style.bg,
-                  border: `1.5px solid ${style.border}`,
-                  boxShadow: isLatest ? `0 0 0 2px ${style.border}` : undefined,
-                }}
+                style={isLatest ? { boxShadow: "0 0 0 2.5px var(--icon-ring)" } : undefined}
               >
-                <Icon className="h-4 w-4" style={{ color: style.icon }} />
+                <Icon className="h-4 w-4" style={{ color: "var(--icon-fg)" }} />
               </div>
               {!isLast && (
                 <div

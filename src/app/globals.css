@@ -155,27 +155,34 @@
   box-shadow: inset 0 0 0 1px var(--badge-ring);
 }
 
-/* Light mode badge colors */
-[data-status="CREATED"]          { --badge-bg: oklch(0.90 0.008 240); --badge-fg: oklch(0.30 0.012 240); --badge-ring: oklch(0.75 0.012 240); }
-[data-status="PICKED_UP"]        { --badge-bg: oklch(0.87 0.068 200); --badge-fg: oklch(0.26 0.120 200); --badge-ring: oklch(0.66 0.090 200); }
-[data-status="IN_TRANSIT"]       { --badge-bg: oklch(0.86 0.078 245); --badge-fg: oklch(0.24 0.135 245); --badge-ring: oklch(0.64 0.095 245); }
-[data-status="AT_HUB"]           { --badge-bg: oklch(0.87 0.068 280); --badge-fg: oklch(0.26 0.125 280); --badge-ring: oklch(0.66 0.088 280); }
-[data-status="OUT_FOR_DELIVERY"] { --badge-bg: oklch(0.91 0.095 75);  --badge-fg: oklch(0.36 0.145 75);  --badge-ring: oklch(0.70 0.112 75);  }
-[data-status="DELIVERED"]        { --badge-bg: oklch(0.87 0.085 145); --badge-fg: oklch(0.26 0.135 145); --badge-ring: oklch(0.64 0.098 145); }
-[data-status="FAILED_ATTEMPT"]   { --badge-bg: oklch(0.89 0.072 27);  --badge-fg: oklch(0.33 0.175 27);  --badge-ring: oklch(0.68 0.105 27);  }
-[data-status="RETURNED"]         { --badge-bg: oklch(0.90 0.078 50);  --badge-fg: oklch(0.34 0.148 50);  --badge-ring: oklch(0.69 0.102 50);  }
-[data-status="CANCELLED"]        { --badge-bg: oklch(0.89 0.058 27);  --badge-fg: oklch(0.36 0.128 27);  --badge-ring: oklch(0.68 0.082 27);  }
+/* ── Status icon circle (timeline) – shared structure ── */
+[data-status-icon] {
+  background: var(--icon-bg);
+  border: 1.5px solid var(--icon-ring);
+  color: var(--icon-fg);
+}
 
-/* Dark mode badge colors */
-.dark [data-status="CREATED"]          { --badge-bg: oklch(0.27 0.020 240 / 0.9); --badge-fg: oklch(0.80 0.035 240); --badge-ring: oklch(0.38 0.028 240); }
-.dark [data-status="PICKED_UP"]        { --badge-bg: oklch(0.26 0.14 220 / 0.7);  --badge-fg: oklch(0.84 0.18 220);  --badge-ring: oklch(0.44 0.15 220);  }
-.dark [data-status="IN_TRANSIT"]       { --badge-bg: oklch(0.24 0.15 245 / 0.7);  --badge-fg: oklch(0.82 0.20 245);  --badge-ring: oklch(0.44 0.16 245);  }
-.dark [data-status="AT_HUB"]           { --badge-bg: oklch(0.26 0.15 280 / 0.7);  --badge-fg: oklch(0.82 0.20 280);  --badge-ring: oklch(0.44 0.16 280);  }
-.dark [data-status="OUT_FOR_DELIVERY"] { --badge-bg: oklch(0.32 0.16 75 / 0.65);  --badge-fg: oklch(0.90 0.20 75);   --badge-ring: oklch(0.54 0.17 75);   }
-.dark [data-status="DELIVERED"]        { --badge-bg: oklch(0.26 0.14 145 / 0.7);  --badge-fg: oklch(0.82 0.20 145);  --badge-ring: oklch(0.44 0.15 145);  }
-.dark [data-status="FAILED_ATTEMPT"]   { --badge-bg: oklch(0.28 0.18 27 / 0.7);   --badge-fg: oklch(0.84 0.24 27);   --badge-ring: oklch(0.48 0.19 27);   }
-.dark [data-status="RETURNED"]         { --badge-bg: oklch(0.30 0.16 50 / 0.65);  --badge-fg: oklch(0.86 0.22 50);   --badge-ring: oklch(0.50 0.17 50);   }
-.dark [data-status="CANCELLED"]        { --badge-bg: oklch(0.24 0.14 27 / 0.65);  --badge-fg: oklch(0.76 0.21 27);   --badge-ring: oklch(0.42 0.16 27);   }
+/* Light mode */
+[data-status="CREATED"],          [data-status-icon="CREATED"]          { --badge-bg: oklch(0.90 0.008 240); --badge-fg: oklch(0.30 0.012 240); --badge-ring: oklch(0.75 0.012 240); --icon-bg: oklch(0.88 0.010 240); --icon-ring: oklch(0.72 0.014 240); --icon-fg: oklch(0.34 0.014 240); }
+[data-status="PICKED_UP"],        [data-status-icon="PICKED_UP"]        { --badge-bg: oklch(0.87 0.068 200); --badge-fg: oklch(0.26 0.120 200); --badge-ring: oklch(0.66 0.090 200); --icon-bg: oklch(0.85 0.075 200); --icon-ring: oklch(0.62 0.095 200); --icon-fg: oklch(0.28 0.130 200); }
+[data-status="IN_TRANSIT"],       [data-status-icon="IN_TRANSIT"]       { --badge-bg: oklch(0.86 0.078 245); --badge-fg: oklch(0.24 0.135 245); --badge-ring: oklch(0.64 0.095 245); --icon-bg: oklch(0.84 0.085 245); --icon-ring: oklch(0.60 0.100 245); --icon-fg: oklch(0.26 0.145 245); }
+[data-status="AT_HUB"],           [data-status-icon="AT_HUB"]           { --badge-bg: oklch(0.87 0.068 280); --badge-fg: oklch(0.26 0.125 280); --badge-ring: oklch(0.66 0.088 280); --icon-bg: oklch(0.85 0.075 280); --icon-ring: oklch(0.62 0.092 280); --icon-fg: oklch(0.28 0.135 280); }
+[data-status="OUT_FOR_DELIVERY"], [data-status-icon="OUT_FOR_DELIVERY"] { --badge-bg: oklch(0.91 0.095 75);  --badge-fg: oklch(0.36 0.145 75);  --badge-ring: oklch(0.70 0.112 75);  --icon-bg: oklch(0.89 0.105 75);  --icon-ring: oklch(0.66 0.118 75);  --icon-fg: oklch(0.38 0.155 75);  }
+[data-status="DELIVERED"],        [data-status-icon="DELIVERED"]        { --badge-bg: oklch(0.87 0.085 145); --badge-fg: oklch(0.26 0.135 145); --badge-ring: oklch(0.64 0.098 145); --icon-bg: oklch(0.85 0.092 145); --icon-ring: oklch(0.60 0.105 145); --icon-fg: oklch(0.28 0.145 145); }
+[data-status="FAILED_ATTEMPT"],   [data-status-icon="FAILED_ATTEMPT"]   { --badge-bg: oklch(0.89 0.072 27);  --badge-fg: oklch(0.33 0.175 27);  --badge-ring: oklch(0.68 0.105 27);  --icon-bg: oklch(0.87 0.080 27);  --icon-ring: oklch(0.64 0.110 27);  --icon-fg: oklch(0.35 0.185 27);  }
+[data-status="RETURNED"],         [data-status-icon="RETURNED"]         { --badge-bg: oklch(0.90 0.078 50);  --badge-fg: oklch(0.34 0.148 50);  --badge-ring: oklch(0.69 0.102 50);  --icon-bg: oklch(0.88 0.086 50);  --icon-ring: oklch(0.65 0.108 50);  --icon-fg: oklch(0.36 0.158 50);  }
+[data-status="CANCELLED"],        [data-status-icon="CANCELLED"]        { --badge-bg: oklch(0.89 0.058 27);  --badge-fg: oklch(0.36 0.128 27);  --badge-ring: oklch(0.68 0.082 27);  --icon-bg: oklch(0.87 0.065 27);  --icon-ring: oklch(0.64 0.088 27);  --icon-fg: oklch(0.38 0.138 27);  }
+
+/* Dark mode */
+.dark [data-status="CREATED"],          .dark [data-status-icon="CREATED"]          { --badge-bg: oklch(0.27 0.020 240 / 0.9); --badge-fg: oklch(0.80 0.035 240); --badge-ring: oklch(0.38 0.028 240); --icon-bg: oklch(0.22 0.018 240); --icon-ring: oklch(0.36 0.026 240); --icon-fg: oklch(0.72 0.032 240); }
+.dark [data-status="PICKED_UP"],        .dark [data-status-icon="PICKED_UP"]        { --badge-bg: oklch(0.26 0.14 220 / 0.7);  --badge-fg: oklch(0.84 0.18 220);  --badge-ring: oklch(0.44 0.15 220);  --icon-bg: oklch(0.24 0.12 220);  --icon-ring: oklch(0.42 0.14 220);  --icon-fg: oklch(0.80 0.18 220);  }
+.dark [data-status="IN_TRANSIT"],       .dark [data-status-icon="IN_TRANSIT"]       { --badge-bg: oklch(0.24 0.15 245 / 0.7);  --badge-fg: oklch(0.82 0.20 245);  --badge-ring: oklch(0.44 0.16 245);  --icon-bg: oklch(0.22 0.13 245);  --icon-ring: oklch(0.42 0.15 245);  --icon-fg: oklch(0.78 0.19 245);  }
+.dark [data-status="AT_HUB"],           .dark [data-status-icon="AT_HUB"]           { --badge-bg: oklch(0.26 0.15 280 / 0.7);  --badge-fg: oklch(0.82 0.20 280);  --badge-ring: oklch(0.44 0.16 280);  --icon-bg: oklch(0.24 0.13 280);  --icon-ring: oklch(0.42 0.15 280);  --icon-fg: oklch(0.78 0.19 280);  }
+.dark [data-status="OUT_FOR_DELIVERY"], .dark [data-status-icon="OUT_FOR_DELIVERY"] { --badge-bg: oklch(0.32 0.16 75 / 0.65);  --badge-fg: oklch(0.90 0.20 75);   --badge-ring: oklch(0.54 0.17 75);   --icon-bg: oklch(0.28 0.14 75);   --icon-ring: oklch(0.50 0.16 75);   --icon-fg: oklch(0.86 0.19 75);   }
+.dark [data-status="DELIVERED"],        .dark [data-status-icon="DELIVERED"]        { --badge-bg: oklch(0.26 0.14 145 / 0.7);  --badge-fg: oklch(0.82 0.20 145);  --badge-ring: oklch(0.44 0.15 145);  --icon-bg: oklch(0.24 0.12 145);  --icon-ring: oklch(0.42 0.14 145);  --icon-fg: oklch(0.78 0.19 145);  }
+.dark [data-status="FAILED_ATTEMPT"],   .dark [data-status-icon="FAILED_ATTEMPT"]   { --badge-bg: oklch(0.28 0.18 27 / 0.7);   --badge-fg: oklch(0.84 0.24 27);   --badge-ring: oklch(0.48 0.19 27);   --icon-bg: oklch(0.26 0.16 27);   --icon-ring: oklch(0.46 0.18 27);   --icon-fg: oklch(0.80 0.23 27);   }
+.dark [data-status="RETURNED"],         .dark [data-status-icon="RETURNED"]         { --badge-bg: oklch(0.30 0.16 50 / 0.65);  --badge-fg: oklch(0.86 0.22 50);   --badge-ring: oklch(0.50 0.17 50);   --icon-bg: oklch(0.28 0.14 50);   --icon-ring: oklch(0.48 0.16 50);   --icon-fg: oklch(0.82 0.21 50);   }
+.dark [data-status="CANCELLED"],        .dark [data-status-icon="CANCELLED"]        { --badge-bg: oklch(0.24 0.14 27 / 0.65);  --badge-fg: oklch(0.76 0.21 27);   --badge-ring: oklch(0.42 0.16 27);   --icon-bg: oklch(0.22 0.12 27);   --icon-ring: oklch(0.40 0.15 27);   --icon-fg: oklch(0.72 0.20 27);   }
 
 /* ── Teal button hover lift ── */
 .btn-teal {

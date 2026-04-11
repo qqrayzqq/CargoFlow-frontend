@@ -35,7 +35,6 @@ interface ShipmentStatusBadgeProps {
 }
 
 export const ShipmentStatusBadge = ({ status, className }: ShipmentStatusBadgeProps) => {
-  const s = STATUS_STYLES[status];
   return (
     <span
       data-status={status}
@@ -43,11 +42,6 @@ export const ShipmentStatusBadge = ({ status, className }: ShipmentStatusBadgePr
         "inline-flex items-center rounded px-2 py-0.5 text-xs font-semibold tracking-wide",
         className
       )}
-      style={{
-        background: s.bg,
-        color: s.color,
-        border: `1px solid ${s.border}`,
-      }}
     >
       {STATUS_LABELS[status] ?? status}
     </span>
