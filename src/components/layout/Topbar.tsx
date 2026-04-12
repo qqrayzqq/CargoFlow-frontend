@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { useRouter, usePathname } from "next/navigation";
 import { Moon, Sun, LogOut, User, ChevronDown } from "lucide-react";
@@ -35,6 +36,8 @@ function getPageTitle(pathname: string): string {
 
 export default function Topbar() {
   const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const router = useRouter();
   const pathname = usePathname();
   const { user } = useCurrentUser();
@@ -54,15 +57,33 @@ export default function Topbar() {
       <span className="text-base font-semibold text-foreground">{getPageTitle(pathname)}</span>
 
       <div className="flex items-center gap-1">
-        {/* Theme toggle */}
-        <button
-          className="flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-          aria-label="Toggle theme"
-        >
-          <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-          <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-        </button>
+        {/* Theme toggle — rendered only after mount to avoid SSR/CSR mismatch */}
+        {mounted ? (
+          <button
+            className="relative flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            aria-label="Toggle theme"
+          >
+            <Sun
+              className="h-[1.125rem] w-[1.125rem] transition-all duration-300"
+              style={{
+                opacity: theme === "dark" ? 1 : 0,
+                transform: theme === "dark" ? "rotate(0deg) scale(1)" : "rotate(45deg) scale(0.5)",
+                position: theme === "dark" ? "relative" : "absolute",
+              }}
+            />
+            <Moon
+              className="h-[1.125rem] w-[1.125rem] transition-all duration-300"
+              style={{
+                opacity: theme === "light" ? 1 : 0,
+                transform: theme === "light" ? "rotate(0deg) scale(1)" : "rotate(-45deg) scale(0.5)",
+                position: theme === "light" ? "relative" : "absolute",
+              }}
+            />
+          </button>
+        ) : (
+          <div className="h-9 w-9" />
+        )}
 
         {/* User dropdown — DropdownMenuTrigger renders a <button> by default */}
         <DropdownMenu>

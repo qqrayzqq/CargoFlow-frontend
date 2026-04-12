@@ -54,14 +54,14 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-[400px]">
         {/* Logo */}
-        <div className="mb-8 flex flex-col items-center gap-2">
+        <Link href="/tracking" className="mb-8 flex flex-col items-center gap-2 transition-opacity hover:opacity-75">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[oklch(0.22_0.038_192)]">
             <Package className="h-5 w-5 text-[oklch(0.38_0.162_192)] dark:text-[oklch(0.66_0.175_192)]" />
           </div>
           <span className="text-[15px] font-semibold tracking-tight text-[oklch(0.38_0.162_192)] dark:text-[oklch(0.66_0.175_192)]">
             CargoFlow
           </span>
-        </div>
+        </Link>
 
         {/* Card */}
         <div className="rounded-lg border border-border bg-card p-8 shadow-lg">

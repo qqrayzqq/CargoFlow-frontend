@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow, Fira_Code } from "next/font/google";
+import { Barlow, Barlow_Condensed, Fira_Code } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 
@@ -7,6 +7,13 @@ const barlow = Barlow({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-barlow",
+  display: "swap",
+});
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-barlow-condensed",
   display: "swap",
 });
 
@@ -29,7 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${barlow.variable} ${firaCode.variable}`}>
+      <body className={`${barlow.variable} ${barlowCondensed.variable} ${firaCode.variable}`}>
         <Providers>{children}</Providers>
       </body>
     </html>

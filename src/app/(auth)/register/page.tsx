@@ -46,6 +46,8 @@ export default function RegisterPage() {
       errs.fullName = "Full name is required";
     } else if (form.fullName.trim().split(/\s+/).length < 2) {
       errs.fullName = "Enter first and last name";
+    } else if (!/^[A-Za-z\s'\-]+$/.test(form.fullName)) {
+      errs.fullName = "Only Latin letters are allowed";
     }
     if (!form.username.trim()) errs.username = "Username is required";
     else if (form.username.length < 3) errs.username = "At least 3 characters";
@@ -53,6 +55,9 @@ export default function RegisterPage() {
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = "Enter a valid email";
     if (!form.password) errs.password = "Password is required";
     else if (form.password.length < 8) errs.password = "Minimum 8 characters";
+    else if (!/^[A-Za-z0-9!@#$%^&*()\-_=+\[\]{};:'",.<>/?\\|`~]+$/.test(form.password)) {
+      errs.password = "Only Latin letters, digits, and standard special characters";
+    }
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
@@ -78,14 +83,14 @@ export default function RegisterPage() {
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-[420px]">
         {/* Logo */}
-        <div className="mb-8 flex flex-col items-center gap-2">
+        <Link href="/tracking" className="mb-8 flex flex-col items-center gap-2 transition-opacity hover:opacity-75">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[oklch(0.22_0.038_192)]">
             <Package className="h-5 w-5 text-[oklch(0.38_0.162_192)] dark:text-[oklch(0.66_0.175_192)]" />
           </div>
           <span className="text-[15px] font-semibold tracking-tight text-[oklch(0.38_0.162_192)] dark:text-[oklch(0.66_0.175_192)]">
             CargoFlow
           </span>
-        </div>
+        </Link>
 
         {/* Card */}
         <div className="rounded-lg border border-border bg-card p-8 shadow-lg">

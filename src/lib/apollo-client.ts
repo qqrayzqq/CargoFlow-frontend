@@ -2,7 +2,7 @@ import { ApolloClient, InMemoryCache, createHttpLink, ApolloLink } from "@apollo
 import { setContext } from "@apollo/client/link/context";
 import { getToken, removeToken } from "./auth";
 
-const AUTH_ERROR_MESSAGES = new Set(["Access Denied", "Unauthorized"]);
+const TOKEN_ERROR_CODES = new Set(["TOKEN_EXPIRED", "TOKEN_INVALID"]);
 
 function forceLogout() {
   if (typeof window === "undefined") return;
@@ -17,17 +17,14 @@ const authAwareFetch: typeof fetch = async (uri, options) => {
   const response = await fetch(uri as string, options);
   if (typeof window !== "undefined") {
     try {
-      const json = await response.clone().json() as { errors?: { message: string }[] };
-      console.log('[authAwareFetch] status:', response.status, 'errors:', json.errors);
-      if (
-        response.status === 401 ||
-        json.errors?.some(e => AUTH_ERROR_MESSAGES.has(e.message))
-      ) {
-        console.log('[authAwareFetch] auth error detected → forceLogout');
+      const json = await response.clone().json() as {
+        errors?: { extensions?: { code?: string } }[];
+      };
+      if (json.errors?.some(e => TOKEN_ERROR_CODES.has(e.extensions?.code ?? ""))) {
         forceLogout();
       }
     } catch {
-      // non-JSON response (e.g. network error page) — let Apollo handle it
+      // non-JSON response — let Apollo handle it
     }
   }
   return response;

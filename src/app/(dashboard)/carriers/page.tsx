@@ -17,6 +17,7 @@ export default function CarriersPage() {
   const { role } = useCurrentUser();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [newCarrier, setNewCarrier] = useState<CreateCarrierInput>({ name: "", contactPhone: "" });
+  const [carrierErrors, setCarrierErrors] = useState<{ name?: string }>({});
   const [togglingId, setTogglingId] = useState<string | null>(null);
 
   const { data, loading, refetch } = useQuery<{ getAllCarriers: Carrier[] }>(GET_ALL_CARRIERS);
@@ -29,6 +30,7 @@ export default function CarriersPage() {
       toast.success("Carrier added");
       setIsDialogOpen(false);
       setNewCarrier({ name: "", contactPhone: "" });
+      setCarrierErrors({});
       refetch();
     },
     onError: (e) => toast.error(e.message),
@@ -123,9 +125,16 @@ export default function CarriersPage() {
                   <input
                     className={INPUT_CLASS}
                     value={newCarrier.name}
-                    onChange={(e) => setNewCarrier({ ...newCarrier, name: e.target.value })}
+                    onChange={(e) => {
+                      setNewCarrier({ ...newCarrier, name: e.target.value });
+                      setCarrierErrors({});
+                    }}
                     placeholder="e.g. Swift Logistics"
+                    style={{ borderColor: carrierErrors.name ? "oklch(0.58 0.22 27)" : undefined }}
                   />
+                  {carrierErrors.name && (
+                    <p className="mt-1 text-xs text-[oklch(0.68_0.18_27)]">{carrierErrors.name}</p>
+                  )}
                 </div>
                 <div>
                   <label className="mb-1.5 block text-[13px] font-medium text-foreground">Phone number</label>
@@ -139,7 +148,17 @@ export default function CarriersPage() {
               </div>
               <DialogFooter>
                 <button
-                  onClick={() => createCarrier({ variables: { input: newCarrier } })}
+                  onClick={() => {
+                    if (!newCarrier.name.trim()) {
+                      setCarrierErrors({ name: "Name is required" });
+                      return;
+                    }
+                    if (!/^[A-Za-z0-9\s\-&.,]+$/.test(newCarrier.name)) {
+                      setCarrierErrors({ name: "Only Latin letters, digits, and - & . , are allowed" });
+                      return;
+                    }
+                    createCarrier({ variables: { input: newCarrier } });
+                  }}
                   disabled={creating}
                   className="btn-teal rounded px-5 py-2 text-sm font-semibold transition-colors disabled:opacity-50"
                   style={{ background: "var(--teal-btn)", color: "var(--teal-btn-fg)" }}

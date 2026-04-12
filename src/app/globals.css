@@ -10,6 +10,7 @@
   --font-sans: var(--font-barlow), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-heading: var(--font-barlow), system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-barlow), system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -217,18 +218,70 @@
 
 /* ── Page transition ── */
 @keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-
 .page-in {
   animation: page-in 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Hero entrance (tracking page) ── */
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-enter-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes search-enter {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hero-enter        { animation: hero-enter     0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-enter-up     { animation: hero-enter-up  0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-fade         { animation: hero-fade       0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.search-enter      { animation: search-enter   0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ── Background ambient animations ── */
+@keyframes glow-breathe {
+  0%, 100% { opacity: 0.7; }
+  50%       { opacity: 1; }
+}
+@keyframes dot-drift {
+  from { background-position: 0px 0px; }
+  to   { background-position: 28px 28px; }
+}
+.glow-breathe { animation: glow-breathe 7s ease-in-out infinite; }
+.dot-drift    { animation: dot-drift 28s linear infinite; }
+
+/* ── Stat card entrance ── */
+@keyframes stat-enter {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.stat-enter { animation: stat-enter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ── Table row entrance ── */
+@keyframes row-enter {
+  from { opacity: 0; transform: translateX(-4px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.row-enter { animation: row-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter, .hero-enter-up, .hero-fade, .search-enter,
+  .glow-breathe, .dot-drift, .stat-enter, .row-enter,
+  .page-in, .dropdown-in {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ── Scrollbar ── */

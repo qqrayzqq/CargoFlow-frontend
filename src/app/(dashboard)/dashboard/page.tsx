@@ -14,20 +14,28 @@ function StatCard({
   icon: Icon,
   iconColor,
   valueColor,
+  delay = 0,
 }: {
   label: string;
   value: number;
   icon: React.ElementType;
   iconColor?: string;
   valueColor?: string;
+  delay?: number;
 }) {
   return (
-    <div className="rounded-lg border border-border bg-card px-5 py-4">
+    <div
+      className="stat-enter rounded-lg border border-border bg-card px-5 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+      style={{
+        animationDelay: `${delay}ms`,
+        ["--tw-shadow" as string]: `0 8px 24px oklch(0 0 0 / 0.18)`,
+      }}
+    >
       <div className="mb-3 flex items-center justify-between">
         <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
           {label}
         </span>
-        <Icon className="h-4 w-4" style={{ color: iconColor ?? "var(--muted-foreground)" }} />
+        <Icon className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" style={{ color: iconColor ?? "var(--muted-foreground)" }} />
       </div>
       <span className="text-3xl font-bold tabular-nums" style={{ color: valueColor ?? "var(--foreground)" }}>{value}</span>
     </div>
@@ -89,33 +97,10 @@ export default function DashboardPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard
-          label="Total"
-          value={stats.total}
-          icon={Package}
-          iconColor="var(--teal-accent)"
-        />
-        <StatCard
-          label="Active"
-          value={stats.active}
-          icon={Truck}
-          iconColor="oklch(0.82 0.18 75)"
-          valueColor={stats.active > 0 ? "oklch(0.82 0.18 75)" : undefined}
-        />
-        <StatCard
-          label="Delivered"
-          value={stats.delivered}
-          icon={CheckCircle2}
-          iconColor="oklch(0.76 0.18 145)"
-          valueColor={stats.delivered > 0 ? "oklch(0.76 0.18 145)" : undefined}
-        />
-        <StatCard
-          label="Cancelled"
-          value={stats.cancelled}
-          icon={XCircle}
-          iconColor="oklch(0.72 0.20 27)"
-          valueColor={stats.cancelled > 0 ? "oklch(0.72 0.20 27)" : undefined}
-        />
+        <StatCard label="Total"     value={stats.total}     icon={Package}     iconColor="var(--teal-accent)"         delay={0}   />
+        <StatCard label="Active"    value={stats.active}    icon={Truck}       iconColor="oklch(0.82 0.18 75)"  valueColor={stats.active    > 0 ? "oklch(0.82 0.18 75)"  : undefined} delay={60}  />
+        <StatCard label="Delivered" value={stats.delivered} icon={CheckCircle2} iconColor="oklch(0.76 0.18 145)" valueColor={stats.delivered > 0 ? "oklch(0.76 0.18 145)" : undefined} delay={120} />
+        <StatCard label="Cancelled" value={stats.cancelled} icon={XCircle}     iconColor="oklch(0.72 0.20 27)"  valueColor={stats.cancelled > 0 ? "oklch(0.72 0.20 27)"  : undefined} delay={180} />
       </div>
 
       {/* Recent shipments */}
@@ -178,8 +163,8 @@ export default function DashboardPage() {
                 {recent.map((s, i) => (
                   <tr
                     key={s.id}
-                    className="border-b border-border/50 transition-colors last:border-0 hover:bg-muted/30"
-                    style={{ animationDelay: `${i * 30}ms` }}
+                    className="row-enter border-b border-border/50 transition-colors last:border-0 hover:bg-muted/30"
+                    style={{ animationDelay: `${i * 35}ms` }}
                   >
                     <td className="px-4 py-3">
                       <span className="font-mono text-[13px] text-foreground">{s.trackingNumber}</span>

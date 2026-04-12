@@ -12,6 +12,8 @@ export default function RootPage() {
   useEffect(() => {
     if (isAuthenticated()) {
       router.replace("/dashboard");
+    } else {
+      router.replace("/tracking");
     }
   }, [router]);
 
