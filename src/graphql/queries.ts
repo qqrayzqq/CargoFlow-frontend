@@ -147,31 +147,12 @@ export const GET_SHIPMENT_BY_ID = gql`
 export const GET_SHIPMENT_BY_TRACKING_NUMBER = gql`
   query GetShipmentByTrackingNumber($trackingNumber: String!) {
     getShipmentByTrackingNumber(trackingNumber: $trackingNumber) {
-      id
       trackingNumber
       status
-      createdAt
-      fromAddress {
-        city
-        country
-      }
-      toAddress {
-        city
-        country
-      }
-      parcels {
-        weight
-        width
-        height
-        length
-        isFragile
-        description
-      }
+      fromAddress { city }
+      toAddress { city }
       events {
-        id
         status
-        location
-        comment
         createdAt
       }
     }
