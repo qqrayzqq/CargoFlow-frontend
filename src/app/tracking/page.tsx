@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { CombinedGraphQLErrors } from "@apollo/client/errors";
 import { useLazyQuery } from "@apollo/client/react";
 import { useTheme } from "next-themes";
 import { GET_SHIPMENT_BY_TRACKING_NUMBER } from "@/graphql/queries";
@@ -11,7 +12,7 @@ import {
   MoveRight, Sun, Moon,
 } from "lucide-react";
 import Link from "next/link";
-import { Shipment } from "@/types";
+import type { PublicShipmentTracking } from "@/types";
 import { isAuthenticated } from "@/lib/auth";
 
 /* ─────────────────────────────────────────────────────── */
@@ -19,9 +20,6 @@ import { isAuthenticated } from "@/lib/auth";
 /* ─────────────────────────────────────────────────────── */
 function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return <div className="h-8 w-8" />;
 
   return (
     <button
@@ -90,8 +88,9 @@ function SearchBox({
           onChange={e => onChange(e.target.value)}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          placeholder="e.g. CF-123456789"
-          className="flex-1 bg-transparent py-4 pl-3.5 pr-2 text-sm text-foreground outline-none placeholder:text-muted-foreground/50"
+          placeholder="e.g. A1B2C3D4E5F6"
+          aria-label="Tracking number"
+          className="min-w-0 flex-1 bg-transparent py-4 pl-3.5 pr-2 text-sm text-foreground outline-none placeholder:text-muted-foreground/50"
           style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.03em" }}
         />
         <button
@@ -119,24 +118,28 @@ function SearchBox({
 /* ─────────────────────────────────────────────────────── */
 /* Page                                                    */
 /* ─────────────────────────────────────────────────────── */
+const subscribeToHydration = () => () => {};
+
 export default function TrackingPage() {
   const [trackingNumber, setTrackingNumber] = useState("");
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
+  const mounted = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const isAuth = mounted && isAuthenticated();
 
-  const [getShipment, { data, loading, called }] = useLazyQuery<
-    { getShipmentByTrackingNumber: Shipment },
+  const [getShipment, { data, error, loading, called, variables }] = useLazyQuery<
+    { getShipmentByTrackingNumber: PublicShipmentTracking | null },
     { trackingNumber: string }
-  >(GET_SHIPMENT_BY_TRACKING_NUMBER);
+  >(GET_SHIPMENT_BY_TRACKING_NUMBER, { fetchPolicy: "network-only" });
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    const t = trackingNumber.trim();
+    const t = trackingNumber.trim().toUpperCase();
     if (t) getShipment({ variables: { trackingNumber: t } });
   };
 
   const shipment = data?.getShipmentByTrackingNumber;
+  const notFound = CombinedGraphQLErrors.is(error)
+    ? error.errors.some(e => e.extensions?.classification === "NOT_FOUND")
+    : !error && shipment === null;
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background">
@@ -190,7 +193,7 @@ export default function TrackingPage() {
           </Link>
 
           <div className="flex items-center gap-1">
-            <ThemeToggle />
+            {mounted ? <ThemeToggle /> : <div className="h-8 w-8" />}
 
             {mounted && (
               isAuth ? (
@@ -290,10 +293,11 @@ export default function TrackingPage() {
             No account required — public tracking
           </p>
 
-          {/* Not found */}
+          {/* Tracking errors */}
           {called && !loading && !shipment && (
             <div
-              className="mx-auto mt-6 inline-flex animate-in fade-in items-center gap-2 rounded px-4 py-2.5 text-sm duration-200"
+              role="alert"
+              className="mx-auto mt-6 inline-flex flex-wrap justify-center animate-in fade-in items-center gap-2 rounded px-4 py-2.5 text-sm duration-200"
               style={{
                 background: "oklch(0.16 0.055 27 / 0.6)",
                 border: "1px solid oklch(0.34 0.110 27 / 0.5)",
@@ -301,10 +305,16 @@ export default function TrackingPage() {
               }}
             >
               <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-              No shipment found for{" "}
-              <span className="font-semibold" style={{ fontFamily: "var(--font-mono)" }}>
-                {trackingNumber}
-              </span>
+              {notFound ? (
+                <>
+                  No shipment found for{" "}
+                  <span className="break-all font-semibold" style={{ fontFamily: "var(--font-mono)" }}>
+                    {variables?.trackingNumber}
+                  </span>
+                </>
+              ) : (
+                "Tracking is temporarily unavailable. Please try again."
+              )}
             </div>
           )}
         </section>
@@ -345,7 +355,6 @@ export default function TrackingPage() {
               <div className="flex-1 px-5 py-4">
                 <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Origin</p>
                 <p className="text-[1.375rem] font-bold leading-tight text-foreground">{shipment.fromAddress.city}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">{shipment.fromAddress.country}</p>
               </div>
               <div
                 className="flex items-center justify-center px-3"
@@ -356,42 +365,8 @@ export default function TrackingPage() {
               <div className="flex-1 px-5 py-4 text-right">
                 <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Destination</p>
                 <p className="text-[1.375rem] font-bold leading-tight text-foreground">{shipment.toAddress.city}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">{shipment.toAddress.country}</p>
               </div>
             </div>
-
-            {/* Parcels */}
-            {shipment.parcels && shipment.parcels.length > 0 && (
-              <div
-                className="mb-3 animate-in fade-in slide-in-from-bottom-2 overflow-hidden rounded-md duration-300"
-                style={{ border: "1px solid var(--border)", background: "var(--card)", animationDelay: "150ms" }}
-              >
-                <div className="px-5 py-2.5" style={{ borderBottom: "1px solid var(--border)" }}>
-                  <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-                    Parcels · {shipment.parcels.length}
-                  </p>
-                </div>
-                {shipment.parcels.map((p, i) => (
-                  <div
-                    key={i}
-                    className="flex items-center justify-between px-5 py-3 text-sm"
-                    style={i > 0 ? { borderTop: "1px solid var(--border)" } : undefined}
-                  >
-                    <span className="text-foreground">
-                      <span style={{ fontFamily: "var(--font-mono)" }}>{p.weight}kg</span>
-                      {" · "}
-                      <span className="text-muted-foreground">{p.width}×{p.height}×{p.length} cm</span>
-                      {p.description && <span className="text-muted-foreground"> · {p.description}</span>}
-                    </span>
-                    {p.isFragile && (
-                      <span className="flex items-center gap-1 text-xs font-medium" style={{ color: "oklch(0.80 0.16 75)" }}>
-                        <AlertTriangle className="h-3.5 w-3.5" /> Fragile
-                      </span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
 
             {/* Timeline */}
             <div

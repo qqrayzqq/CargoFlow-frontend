@@ -63,6 +63,14 @@ export interface ShipmentEvent {
   createdAt: string;
 }
 
+export interface PublicShipmentTracking {
+  trackingNumber: string;
+  status: ShipmentStatus;
+  fromAddress: Pick<Address, "city">;
+  toAddress: Pick<Address, "city">;
+  events: Pick<ShipmentEvent, "status" | "createdAt">[] | null;
+}
+
 export interface Shipment {
   id: string;
   trackingNumber: string;

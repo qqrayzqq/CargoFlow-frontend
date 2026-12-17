@@ -37,7 +37,10 @@ function formatDate(iso: string): string {
   });
 }
 
-export const ShipmentTimeline = ({ events }: { events: ShipmentEvent[] }) => {
+type TimelineEvent = Pick<ShipmentEvent, "status" | "createdAt"> &
+  Partial<Pick<ShipmentEvent, "id" | "location" | "comment">>;
+
+export const ShipmentTimeline = ({ events }: { events: TimelineEvent[] }) => {
   if (!events.length) {
     return (
       <p className="py-4 text-sm text-muted-foreground">No events recorded yet.</p>
@@ -56,7 +59,7 @@ export const ShipmentTimeline = ({ events }: { events: ShipmentEvent[] }) => {
         const isLast = idx === sorted.length - 1;
 
         return (
-          <li key={event.id} className="relative flex gap-4">
+          <li key={event.id ?? `${event.createdAt}-${event.status}`} className="relative flex gap-4">
             {/* Icon column + connector */}
             <div className="flex flex-col items-center">
               <div
